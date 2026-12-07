@@ -9,7 +9,11 @@ package zsksdlcstudyprogram;
  * @author IdKak4516
  */
 public class StudyNotesGUI extends javax.swing.JFrame {
-    
+    HubGUI HubGUI;
+    public StudyNotesGUI(HubGUI m){
+        initComponents();
+        HubGUI = m;
+    }
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StudyNotesGUI.class.getName());
 
     /**
