@@ -9,7 +9,11 @@ package zsksdlcstudyprogram;
  * @author IdKak4516
  */
 public class MCQGUI extends javax.swing.JFrame {
-    
+    HubGUI HubGUI;
+    public MCQGUI(HubGUI m){
+        initComponents();
+        HubGUI = m;
+    }
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MCQGUI.class.getName());
 
     /**
