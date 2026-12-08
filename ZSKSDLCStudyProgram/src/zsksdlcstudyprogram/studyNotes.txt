@@ -1,3 +1,6 @@
+Project Management (SDLC) Notes
+<><><><><><><><><><><><><><><><>
+
 1. SYSTEMS AND PROJECT DEVELOPMENT
 
 - Developing a project involves following an organized process
