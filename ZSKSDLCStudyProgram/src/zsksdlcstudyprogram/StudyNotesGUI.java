@@ -9,10 +9,10 @@ package zsksdlcstudyprogram;
  * @author IdKak4516
  */
 public class StudyNotesGUI extends javax.swing.JFrame {
-    HubGUI HubGUI;
+    private HubGUI hubGUI;
     public StudyNotesGUI(HubGUI m){
         initComponents();
-        HubGUI = m;
+        this.hubGUI = m;
     }
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StudyNotesGUI.class.getName());
 
@@ -32,21 +32,67 @@ public class StudyNotesGUI extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblTitle = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtAreaStudyNotes = new javax.swing.JTextArea();
+        btnExitToHub = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        lblTitle.setText("Study Notes");
+
+        txtAreaStudyNotes.setEditable(false);
+        txtAreaStudyNotes.setColumns(20);
+        txtAreaStudyNotes.setRows(5);
+        jScrollPane1.setViewportView(txtAreaStudyNotes);
+
+        btnExitToHub.setText("Exit To Hub");
+        btnExitToHub.addActionListener(this::btnExitToHubActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(16, 16, 16)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 458, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnExitToHub, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(32, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(lblTitle))
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnExitToHub, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 762, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnExitToHubActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitToHubActionPerformed
+        if (hubGUI != null) {
+            hubGUI.setVisible(true);
+        }
+        this.setVisible(false);
+    }//GEN-LAST:event_btnExitToHubActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnExitToHub;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblTitle;
+    private javax.swing.JTextArea txtAreaStudyNotes;
     // End of variables declaration//GEN-END:variables
 }
