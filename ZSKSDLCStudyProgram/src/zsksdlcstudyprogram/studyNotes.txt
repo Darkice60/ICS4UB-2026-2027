@@ -1,16 +1,16 @@
 1. SYSTEMS AND PROJECT DEVELOPMENT
 
-- Developing a project involves following an organized process.
-- Examples include using a script and storyboard for a movie, the scientific method for an experiment, and a blueprint for construction.
-- Creating high-quality software requires organization, planning, and the use of diagrams.
-- A system is a combination of software (and sometimes hardware) that provides a solution to a problem.
+- Developing a project involves following an organized process
+- Examples include using a script and storyboard for a movie, the scientific method for an experiment, and a blueprint for construction
+- Creating high quality software requires organization, planning, and the use of diagrams
+- A system is a combination of software (and sometimes hardware) that provides a solution to a problem
 - People involved in a system include:
-- Client: requests the system and provides funding.
-- Analysts.
-- Designers and developers.
-- Testers.
-- Users.
-- Other people, such as lawyers, communications officers and specialists.
+    - Client: requests the system and provides funding
+    - Analysts
+    - Designers and developers
+    - Testers
+    - Users
+    - Other people, such as lawyers, communications officers and specialists
 
 2. MEASURING PROJECT SUCCESS
 
@@ -24,91 +24,87 @@ The success of a project can be measured by asking:
 
 3. SOFTWARE DEVELOPMENT LIFE CYCLE (SDLC)
 
-- The SDLC is a model of the software development process.
-- It helps organize the development of software into different phases.
-- The Waterfall Model is one method of following the SDLC.
-- Planning is important because mistakes in one phase may require developers to return to an earlier phase and redo work.
+- The SDLC is a model of the software development process
+- It helps organize the development of software into different phases
+- The Waterfall Model is one method of following the SDLC
+- Planning is important because mistakes in one phase may require developers to return to an earlier phase and redo work
 
 4. THE WATERFALL MODEL
 
-- Developed by Dr. Winston Royce in 1970, according to the class slideshow.
-- It was based on his experience developing software for spacecraft mission planning.
+- Developed by Dr. Winston Royce in 1970
+- It was based on his experience developing software for spacecraft mission planning
 - The phases are completed in a general sequence:
-1. Problem Statement
-2. Analysis
-3. Design
-4. Implementation
-5. Integration / Testing
-6. Maintenance
-- The model allows developers to return to earlier phases if problems are discovered.
-- The slideshow's diagram combines deployment and maintenance as its final phase.
+    1. Problem Statement
+    2. Analysis
+    3. Design
+    4. Implementation
+    5. Integration / Testing
+    6. Maintenance
+- The model allows developers to return to earlier phases if problems are discovered
 
 5. COST OF SOFTWARE DEVELOPMENT
 
-- Mistakes discovered early in the SDLC are much less expensive to correct than mistakes discovered later.
-- The cost of correcting a mistake increases as the project progresses from analysis to maintenance.
-- Software development costs are not distributed equally among the phases.
+- Mistakes discovered early in the SDLC are much less expensive to correct than mistakes discovered later
+- The cost of correcting a mistake increases as the project progresses from analysis to maintenance
+- Software development costs are not distributed equally among the phases
 
-Example cost distribution from the class slideshow:
+Potential example cost distribution:
 - Analysis: 8%
 - Design: 8%
 - Implementation: 8%
 - Integration: 8%
 - Maintenance: 68%
 
-- Maintenance accounts for the largest portion of the costs in this example.
-
 6. PROJECT MANAGEMENT TOOLS
 
-- Gantt charts.
-- UML (Unified Modeling Language).
-- Daily logs.
-- Weekly reports.
-- Communication tools such as Microsoft Teams, Slack and Google Spaces.
+- Gantt charts
+- UML (Unified Modeling Language)
+- Daily logs
+- Weekly reports
+- Communication tools such as Microsoft Teams, Slack and Google Spaces
 
 7. GANTT CHARTS
 
-- Developed by mechanical engineer Henry Gantt in the 1910s.
-- Typically used by people working on large projects.
-- Examples of large projects mentioned in the slideshow are the Hoover Dam and the Eisenhower National Defense Interstate Highway System.
-- Gantt charts help project managers visualize and schedule projects.
-- They allow project managers to track both scheduled and actual progress.
-- Tasks are displayed along a timeline using horizontal bars to show when each task takes place and how long it lasts.
-- Multiple tasks can overlap on the timeline.
+- Developed by mechanical engineer Henry Gantt in the 1910s
+- Typically used by people working on large projects
+- Examples of large projects are the Hoover Dam and the Eisenhower National Defense Interstate Highway System.
+- Gantt charts help project managers visualize and schedule projects
+- They allow project managers to track both scheduled and actual progress
+- Tasks are displayed along a timeline using horizontal bars to show when each task takes place and how long it lasts
+- Multiple tasks can overlap on the timeline
 
 8. UNIFIED MODELING LANGUAGE (UML)
 
-- UML stands for Unified Modeling Language.
+- UML stands for Unified Modeling Language
 - It is used to visually specify different parts of a system.
 - Complex software designs can be described more easily using UML than using written text alone.
-- UML can be complicated to learn.
-- UML is not required for this course's projects.
+- UML can be complicated to learn
 
-9. SDLC PHASES IN THE CLASS PROJECT
+9. SDLC STEP BY STEP APPROACH
 
 Analysis:
-- Determine the purpose of the system and how it should perform.
-- Identify the requirements, including users, interface, functionality, inputs, outputs and stored data.
-- Choose the best approach based on feasibility, costs and benefits.
+- Determine the purpose of the system and how it should perform
+- Identify the requirements, including users, interface, functionality, inputs, outputs and stored data
+- Choose the best approach based on feasibility, costs and benefits
 
 Design:
-- Use a top-down approach to break the project into manageable parts.
-- Determine the required classes and how they interact.
-- Create class summary boxes and a class hierarchy diagram.
-- Develop a flowchart showing how the system will work.
-- Write pseudocode for difficult tasks.
-- Develop a timeline and assign time to each team member using a Gantt chart. Revise the timeline as the project progresses.
+- Use a top down approach to break the project into manageable parts
+- Determine the required classes and how they interact
+- Create class summary boxes and a class hierarchy diagram
+- Develop a flowchart showing how the system will work
+- Write pseudocode for difficult tasks
+- Develop a timeline and assign time to each team member using a Gantt chart. Revise the timeline as the project progresses
 
 Implementation:
-- Code the system in stages, testing individual methods and classes as they are developed.
-- Write user manuals and internal documentation.
-- Build an executable JAR so that users can run the Java program.
+- Code the system in stages, testing individual methods and classes as they are developed
+- Write user manuals and internal documentation
+- Build an executable JAR so that users can run the Java program
 
 Testing:
-- Testing takes place during implementation as well as through a final test plan.
-- Compare expected results with actual results.
-- Use the final test plan to ensure that the program meets its specifications.
+- Testing takes place during implementation as well as through a final test plan
+- Compare expected results with actual results
+- Use the final test plan to ensure that the program meets its specifications
 
 Maintenance:
-- Update the program as required.
-- Fix bugs that occur.
+- Update the program as required
+- Fix bugs that occur
