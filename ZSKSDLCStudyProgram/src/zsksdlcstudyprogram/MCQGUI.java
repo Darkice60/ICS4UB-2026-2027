@@ -40,10 +40,10 @@ public class MCQGUI extends javax.swing.JFrame {
             String[] answers = new String[4];
             int correctIndex;
             int i = 0;
-            while (s.hasNextLine) {
+            while (s.hasNextLine()) {
                 question = s.nextLine();
                 for (int j = 0; j < answers.length; j++) {
-                    answer[j] = s.nextLine();
+                    answers[j] = s.nextLine();
                 }
                 correctIndex = Integer.parseInt(s.nextLine());
                 feedback = s.nextLine();
