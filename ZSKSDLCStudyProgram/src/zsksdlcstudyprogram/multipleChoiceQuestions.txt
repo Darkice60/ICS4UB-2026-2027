@@ -1,0 +1,70 @@
+Which of the following best describes a system?
+A. A collection of hardware that stores information
+B. A combination of software and sometimes hardware that provides a solution to a problem
+C. A set of diagrams used to plan a project
+D. A program used exclusively to manage project development
+1
+A system combines software and sometimes hardware to provide a solution to a problem.
+A client expects the number of users of their software to increase significantly over the next few years. Which measure of project success is most relevant?
+A. Maintainability
+B. Client satisfaction
+C. Delivery time
+D. Scalability
+3
+Scalability refers to the ability of a system to grow to meet the client's needs.
+Which of the following shows the correct order of the Waterfall Model?
+A. Problem Statement -> Analysis -> Design -> Implementation -> Integration/Testing -> Maintenance
+B. Problem Statement -> Design -> Analysis -> Implementation -> Integration/Testing -> Maintenance
+C. Problem Statement -> Analysis -> Implementation -> Design -> Maintenance -> Integration/Testing
+D. Problem Statement -> Analysis -> Design -> Integration/Testing -> Implementation -> Maintenance
+0
+The Waterfall Model begins with the problem statement, followed by analysis, design, implementation, integration/testing and maintenance.
+Why is it important to identify mistakes early in the SDLC?
+A. Mistakes discovered early do not require any additional work.
+B. Mistakes can only be corrected during the analysis phase.
+C. Mistakes discovered later are generally more expensive to correct.
+D. Correcting mistakes early eliminates the need for testing.
+2
+Mistakes discovered later are more expensive to correct because developers may need to return to earlier phases and redo work.
+According to the example cost distribution in the study notes, which phase accounts for the largest percentage of software development costs?
+A. Implementation
+B. Maintenance
+C. Analysis
+D. Integration
+1
+In the example cost distribution, maintenance accounts for 68% of costs, while analysis, design, implementation and integration each account for 8%.
+A project manager wants to visualize task durations, identify overlapping tasks and compare scheduled progress with actual progress. Which tool should they use?
+A. UML diagram
+B. Daily log
+C. Weekly report
+D. Gantt chart
+3
+Gantt charts use horizontal bars along a timeline to display task durations and track scheduled and actual progress.
+What is the primary purpose of Unified Modeling Language (UML)?
+A. To track the scheduled and actual progress of a project
+B. To record daily development activities
+C. To visually represent different parts of a system
+D. To compare expected and actual test results
+2
+UML visually specifies parts of a system and makes complex software designs easier to describe.
+A development team is meeting with a client to determine who will use the system, what information it must store and what functionality it requires. Which phase are they completing?
+A. Analysis
+B. Design
+C. Implementation
+D. Testing
+0
+During analysis, the team identifies the purpose and requirements of the system, including users, functionality and stored data.
+A developer is determining the required classes, creating a class hierarchy diagram and writing pseudocode for a difficult task. Which phase are they completing?
+A. Analysis
+B. Implementation
+C. Testing
+D. Design
+3
+During design, the team plans how the system will work by determining classes, creating diagrams and writing pseudocode.
+Which of the following statements about testing in the SDLC is correct?
+A. Testing only occurs after the entire system has been implemented.
+B. Testing occurs during implementation and through a final test plan to ensure the system meets its specifications.
+C. Testing is primarily used to determine the initial requirements of the system.
+D. Testing is unnecessary if the design phase is completed correctly.
+1
+Testing occurs throughout implementation and through a final test plan. Expected results are compared with actual results to ensure the program meets its specifications.

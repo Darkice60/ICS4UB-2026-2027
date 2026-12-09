@@ -1,15 +1,23 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
+Darkice60, zhaomax73, Khiran7
+Dec 8th, 2026
+*/
 package zsksdlcstudyprogram;
 
 /**
- *
- * @author IdKak4516
+ * This class contains the GUI for the hub that allows the user to access 
+ * M/C questions to study or study notes
+ * @author Khiran7
+ * @author zhaomax73
  */
 public class HubGUI extends javax.swing.JFrame {
-    private MCQGUI mcqWindow; 
+    /**
+     * The MCQ GUI object
+     */
+    private MCQGUI mcqWindow;
+    /**
+     * The StudyNotesGUI object
+     */
     private StudyNotesGUI studyWindow;
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HubGUI.class.getName());
@@ -90,6 +98,34 @@ public class HubGUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    
+    /**
+     * Handles changing GUI's when the MCQ button is clicked
+     * @param evt event handler for when the MCQ button is clicked
+     */
+    private void mcqBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mcqBtnActionPerformed
+            //if mcqWindow is null, then create a new one
+            if(mcqWindow == null){
+                mcqWindow = new MCQGUI(this);
+            }
+            //set the MCQ GUI to visible and the Hub to false
+            mcqWindow.setVisible(true);
+            this.setVisible(false);
+    }//GEN-LAST:event_mcqBtnActionPerformed
+    
+    /**
+     * Handles changing GUI's when the Study Notes button is clicked
+     * @param evt event handler for when the Study Notes button is clicked
+     */
+    private void studyNotesBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_studyNotesBtnActionPerformed
+            //if studyWindow is null, then create a new one
+            if(studyWindow == null){
+                studyWindow = new StudyNotesGUI(this);
+            }
+            //set the Study Notes GUI to visible and the Hub to false
+            studyWindow.setVisible(true);
+            this.setVisible(false);   
+    }//GEN-LAST:event_studyNotesBtnActionPerformed
 
     private void mcqBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mcqBtnActionPerformed
             if(mcqWindow == null){
@@ -108,6 +144,7 @@ public class HubGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_studyNotesBtnActionPerformed
 
     /**
+     * The Main Method
      * @param args the command line arguments
      */
     public static void main(String args[]) {
