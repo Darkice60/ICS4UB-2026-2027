@@ -4,26 +4,60 @@
  */
 package zsksdlcstudyprogram;
 
-/**
- *
- * @author IdKak4516
- */
+import java.io.InputStream;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+import javax.swing.JOptionPane;
+
 public class MCQGUI extends javax.swing.JFrame {
+
     HubGUI HubGUI;
-    public MCQGUI(HubGUI m){
+    MCQ[] questions = readFile();
+
+    public MCQGUI(HubGUI m) {
         initComponents();
         HubGUI = m;
     }
     private int currentQ = 1;
     private boolean correct;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MCQGUI.class.getName());
-    
+
     /**
      * Creates new form MCQGUI
      */
     public MCQGUI() {
         initComponents();
     }
+
+    public static MCQ[] readFile() {
+        MCQ[] questions;
+        try {
+            InputStream in = MCQ.class.getResourceAsStream("multipleChoiceQuestions.txt");
+            Scanner s = new Scanner(in);
+            int length = Integer.parseInt(s.nextLine());
+            questions = new MCQ[length];
+            String question, feedback;
+            String[] answers = new String[4];
+            int correctIndex;
+            int i = 0;
+            while (s.hasNextLine) {
+                question = s.nextLine();
+                for (int j = 0; j < answers.length; j++) {
+                    answer[j] = s.nextLine();
+                }
+                correctIndex = Integer.parseInt(s.nextLine());
+                feedback = s.nextLine();
+                questions[i]= new MCQ(question, feedback, answers, correctIndex);
+                i++;
+            }
+            return questions;
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "There has been an error: " + e, "Error!", JOptionPane.ERROR_MESSAGE);
+            System.exit(1);
+        }
+        return null;
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -160,12 +194,11 @@ public class MCQGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_answerABtnActionPerformed
 
     private void nextBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nextBtnActionPerformed
-        if(currentQ < 10){
-        currentQ = currentQ + 1;
-        questionNumTxt.setText("Question " + currentQ);
-        }
-        else{
-            questionNumTxt.setText("Question 10");
+        if (currentQ < questions.length) {
+            currentQ = currentQ + 1;
+            questionNumTxt.setText("Question " + currentQ);
+        } else {
+            questionNumTxt.setText("Question " + questions.length);
         }
     }//GEN-LAST:event_nextBtnActionPerformed
 
