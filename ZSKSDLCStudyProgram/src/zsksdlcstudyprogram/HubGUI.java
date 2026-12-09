@@ -1,16 +1,18 @@
 /*
 Darkice60, zhaomax73, Khiran7
 Dec 8th, 2026
-*/
+ */
 package zsksdlcstudyprogram;
 
 /**
- * This class contains the GUI for the hub that allows the user to access 
- * M/C questions to study or study notes
+ * This class contains the GUI for the hub that allows the user to access M/C
+ * questions to study or study notes
+ *
  * @author Khiran7
  * @author zhaomax73
  */
 public class HubGUI extends javax.swing.JFrame {
+
     /**
      * The MCQ GUI object
      */
@@ -19,7 +21,7 @@ public class HubGUI extends javax.swing.JFrame {
      * The StudyNotesGUI object
      */
     private StudyNotesGUI studyWindow;
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HubGUI.class.getName());
 
     /**
@@ -98,33 +100,36 @@ public class HubGUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-                                                                 
+
     /**
      * Handles changing GUI's when the MCQ button is clicked
+     *
      * @param evt event handler for when the MCQ button is clicked
      */
     private void mcqBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mcqBtnActionPerformed
-            if(mcqWindow == null){
-                mcqWindow = new MCQGUI(this);
-            }
-            mcqWindow.setVisible(true);
-            this.setVisible(false);
+        if (mcqWindow == null) {
+            mcqWindow = new MCQGUI(this);
+        }
+        mcqWindow.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_mcqBtnActionPerformed
-    
+
     /**
      * Handles changing GUI's when the Study Notes button is clicked
+     *
      * @param evt event handler for when the Study Notes button is clicked
      */
     private void studyNotesBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_studyNotesBtnActionPerformed
-        if(studyWindow == null){
-                studyWindow = new StudyNotesGUI(this);
-            }
-            studyWindow.setVisible(true);
-            this.setVisible(false);   
+        if (studyWindow == null) {
+            studyWindow = new StudyNotesGUI(this);
+        }
+        studyWindow.setVisible(true);
+        this.setVisible(false);
     }//GEN-LAST:event_studyNotesBtnActionPerformed
 
     /**
      * The Main Method
+     *
      * @param args the command line arguments
      */
     public static void main(String args[]) {

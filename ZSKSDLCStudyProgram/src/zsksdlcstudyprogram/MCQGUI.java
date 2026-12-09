@@ -5,21 +5,21 @@
 package zsksdlcstudyprogram;
 
 import java.io.InputStream;
-import java.io.FileNotFoundException;
 import java.util.Scanner;
 import javax.swing.JOptionPane;
 
 public class MCQGUI extends javax.swing.JFrame {
 
-    HubGUI HubGUI;
+    HubGUI hubGUI;
     MCQ[] questions = readFile();
+    MCQ currentQuestion;
 
     public MCQGUI(HubGUI m) {
-        initComponents();
-        HubGUI = m;
+        this();
+        hubGUI = m;
     }
     private int currentQ = 1;
-    private boolean correct;
+    private int correctNum = 0;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MCQGUI.class.getName());
 
     /**
@@ -27,20 +27,21 @@ public class MCQGUI extends javax.swing.JFrame {
      */
     public MCQGUI() {
         initComponents();
+        displayQuestion();
     }
 
     public static MCQ[] readFile() {
         MCQ[] questions;
         try {
-            InputStream in = MCQ.class.getResourceAsStream("multipleChoiceQuestions.txt");
+            InputStream in = MCQGUI.class.getResourceAsStream("multipleChoiceQuestions.txt");
             Scanner s = new Scanner(in);
             int length = Integer.parseInt(s.nextLine());
             questions = new MCQ[length];
             String question, feedback;
-            String[] answers = new String[4];
             int correctIndex;
             int i = 0;
             while (s.hasNextLine()) {
+                String[] answers = new String[4];
                 question = s.nextLine();
                 for (int j = 0; j < answers.length; j++) {
                     answers[j] = s.nextLine();
@@ -71,41 +72,47 @@ public class MCQGUI extends javax.swing.JFrame {
         answersGroup = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         answerABtn = new javax.swing.JRadioButton();
-        answerDButton = new javax.swing.JRadioButton();
-        answerBButton = new javax.swing.JRadioButton();
-        answerCButton = new javax.swing.JRadioButton();
+        answerDBtn = new javax.swing.JRadioButton();
+        answerBBtn = new javax.swing.JRadioButton();
+        answerCBtn = new javax.swing.JRadioButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         questionsTxtArea = new javax.swing.JTextArea();
         nextBtn = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        lblTitle = new javax.swing.JLabel();
         questionNumTxt = new javax.swing.JTextField();
         feedbackLbl = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         feedbackTxtArea = new javax.swing.JTextArea();
+        btnExitToHub = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         answersGroup.add(answerABtn);
         answerABtn.setText("A");
+        answerABtn.addActionListener(this::answerABtnActionPerformed);
 
-        answersGroup.add(answerDButton);
-        answerDButton.setText("D");
+        answersGroup.add(answerDBtn);
+        answerDBtn.setText("D");
+        answerDBtn.addActionListener(this::answerDBtnActionPerformed);
 
-        answersGroup.add(answerBButton);
-        answerBButton.setText("B");
+        answersGroup.add(answerBBtn);
+        answerBBtn.setText("B");
+        answerBBtn.addActionListener(this::answerBBtnActionPerformed);
 
-        answersGroup.add(answerCButton);
-        answerCButton.setText("C");
+        answersGroup.add(answerCBtn);
+        answerCBtn.setText("C");
+        answerCBtn.addActionListener(this::answerCBtnActionPerformed);
 
         questionsTxtArea.setColumns(20);
+        questionsTxtArea.setLineWrap(true);
         questionsTxtArea.setRows(5);
         jScrollPane1.setViewportView(questionsTxtArea);
 
         nextBtn.setText("Next");
         nextBtn.addActionListener(this::nextBtnActionPerformed);
 
-        jLabel1.setFont(new java.awt.Font("Myanmar MN", 0, 24)); // NOI18N
-        jLabel1.setText("Multiple Choice Quiz");
+        lblTitle.setFont(new java.awt.Font("Myanmar MN", 0, 24)); // NOI18N
+        lblTitle.setText("Multiple Choice Quiz");
 
         questionNumTxt.setEditable(false);
         questionNumTxt.setText("Question 1");
@@ -113,8 +120,12 @@ public class MCQGUI extends javax.swing.JFrame {
         feedbackLbl.setText("Feedback");
 
         feedbackTxtArea.setColumns(20);
+        feedbackTxtArea.setLineWrap(true);
         feedbackTxtArea.setRows(5);
         jScrollPane2.setViewportView(feedbackTxtArea);
+
+        btnExitToHub.setText("Exit To Hub");
+        btnExitToHub.addActionListener(this::btnExitToHubActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -124,32 +135,36 @@ public class MCQGUI extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(answerCButton, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(answerDButton, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(answerBButton, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(answerCBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(answerDBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(answerBBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(answerABtn, javax.swing.GroupLayout.PREFERRED_SIZE, 768, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGap(16, 16, 16)
-                        .addComponent(jLabel1))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(questionNumTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(330, 330, 330)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 317, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(feedbackLbl)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 283, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(questionNumTxt, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(feedbackLbl)
+                                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 363, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(318, 318, 318)
-                        .addComponent(nextBtn)))
-                .addContainerGap(244, Short.MAX_VALUE))
+                        .addComponent(nextBtn))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(16, 16, 16)
+                        .addComponent(lblTitle)
+                        .addGap(362, 362, 362)
+                        .addComponent(btnExitToHub, javax.swing.GroupLayout.PREFERRED_SIZE, 125, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(24, 24, 24)
-                .addComponent(jLabel1)
+                .addGap(19, 19, 19)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblTitle)
+                    .addComponent(btnExitToHub, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(questionNumTxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -161,11 +176,11 @@ public class MCQGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(answerABtn, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(answerBButton, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(answerBBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(answerCButton, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(answerCBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(answerDButton, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(answerDBtn, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(nextBtn)
                 .addGap(32, 32, 32))
@@ -175,9 +190,7 @@ public class MCQGUI extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 61, Short.MAX_VALUE))
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -188,32 +201,91 @@ public class MCQGUI extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void answerABtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_answerABtnActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_answerABtnActionPerformed
+    
+    private void resetQuiz() {
+        currentQ = 1;
+        correctNum = 0;
+        displayQuestion();
+    }
+    
+    private void btnExitToHubActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitToHubActionPerformed
+        if (hubGUI != null) {
+            hubGUI.setVisible(true);
+        }
+        this.setVisible(false);
+        resetQuiz();
+    }//GEN-LAST:event_btnExitToHubActionPerformed
 
     private void nextBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nextBtnActionPerformed
         if (currentQ < questions.length) {
-            currentQ = currentQ + 1;
-            questionNumTxt.setText("Question " + currentQ);
+            currentQ++;
+            displayQuestion();
         } else {
-            questionNumTxt.setText("Question " + questions.length);
+            JOptionPane.showMessageDialog(this, "Quiz complete! You scored " + correctNum + " out of " + questions.length + ".");
         }
     }//GEN-LAST:event_nextBtnActionPerformed
 
+    private void answerCBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_answerCBtnActionPerformed
+        checkAnswer(2);
+    }//GEN-LAST:event_answerCBtnActionPerformed
+
+    private void answerBBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_answerBBtnActionPerformed
+        checkAnswer(1);
+    }//GEN-LAST:event_answerBBtnActionPerformed
+
+    private void answerDBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_answerDBtnActionPerformed
+        checkAnswer(3);
+    }//GEN-LAST:event_answerDBtnActionPerformed
+
+    private void answerABtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_answerABtnActionPerformed
+        checkAnswer(0);
+    }//GEN-LAST:event_answerABtnActionPerformed
+    
+    private void displayQuestion() {
+        currentQuestion = questions[currentQ-1];
+        questionsTxtArea.setText(currentQuestion.getQuestion());
+        questionNumTxt.setText("Question " + currentQ);
+        String[] choices = currentQuestion.getAnswers();
+        
+        answerABtn.setText(choices[0]);
+        answerBBtn.setText(choices[1]);
+        answerCBtn.setText(choices[2]);
+        answerDBtn.setText(choices[3]);
+        answersGroup.clearSelection();
+        feedbackTxtArea.setText("");
+        setButtonsState(true);
+    }
+    
+    private void setButtonsState(boolean state) {
+        answerABtn.setEnabled(state);
+        answerBBtn.setEnabled(state);
+        answerCBtn.setEnabled(state);
+        answerDBtn.setEnabled(state);
+    }
+    
+    private void checkAnswer(int i) {
+        if (i == currentQuestion.getCorrectIndex()) {
+            correctNum++;
+            feedbackTxtArea.setText("Correct!\n\n" + currentQuestion.getFeedback());
+        } else {
+            feedbackTxtArea.setText("Incorrect!\n\n" + currentQuestion.getFeedback());
+        }
+        setButtonsState(false);
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JRadioButton answerABtn;
-    private javax.swing.JRadioButton answerBButton;
-    private javax.swing.JRadioButton answerCButton;
-    private javax.swing.JRadioButton answerDButton;
+    private javax.swing.JRadioButton answerBBtn;
+    private javax.swing.JRadioButton answerCBtn;
+    private javax.swing.JRadioButton answerDBtn;
     private javax.swing.ButtonGroup answersGroup;
+    private javax.swing.JButton btnExitToHub;
     private javax.swing.JLabel feedbackLbl;
     private javax.swing.JTextArea feedbackTxtArea;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblTitle;
     private javax.swing.JButton nextBtn;
     private javax.swing.JTextField questionNumTxt;
     private javax.swing.JTextArea questionsTxtArea;
