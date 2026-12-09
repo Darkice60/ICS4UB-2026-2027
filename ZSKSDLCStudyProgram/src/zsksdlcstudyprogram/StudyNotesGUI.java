@@ -3,7 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package zsksdlcstudyprogram;
-
+import java.io.InputStream;
+import java.util.Scanner;
+import javax.swing.JOptionPane;
 /**
  *
  * @author IdKak4516
@@ -11,9 +13,11 @@ package zsksdlcstudyprogram;
 public class StudyNotesGUI extends javax.swing.JFrame {
     private HubGUI hubGUI;
     public StudyNotesGUI(HubGUI m){
-        initComponents();
+        this();
         this.hubGUI = m;
+        
     }
+    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StudyNotesGUI.class.getName());
 
     /**
@@ -21,6 +25,19 @@ public class StudyNotesGUI extends javax.swing.JFrame {
      */
     public StudyNotesGUI() {
         initComponents();
+        String notes = "";
+        try{
+    InputStream in = StudyNotesGUI.class.getResourceAsStream("studyNotes.txt");
+    Scanner s = new Scanner(in);
+    
+    while(s.hasNextLine()){
+        notes = notes + s.nextLine() + "\n";
+    }
+}catch(Exception e){
+    JOptionPane.showMessageDialog(null, "There has been an error: " + e, "Error!", JOptionPane.ERROR_MESSAGE);
+    System.exit(1);
+}
+        txtAreaStudyNotes.setText(notes);
     }
 
     /**
@@ -57,12 +74,12 @@ public class StudyNotesGUI extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(16, 16, 16)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 600, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 757, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 458, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnExitToHub, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(32, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnExitToHub, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
