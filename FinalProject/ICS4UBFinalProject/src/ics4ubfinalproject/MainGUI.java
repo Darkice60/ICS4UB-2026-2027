@@ -20,8 +20,9 @@ public class MainGUI extends javax.swing.JFrame {
         setTitle("¡nso");
         MenuPanel menuPanel = new MenuPanel();
         setContentPane(menuPanel);
-        pack();
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setLocationRelativeTo(null);
+        pack();
         setResizable(false);
         setVisible(true);
     }
