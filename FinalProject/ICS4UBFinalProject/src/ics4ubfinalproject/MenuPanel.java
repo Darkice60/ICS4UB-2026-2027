@@ -21,7 +21,6 @@ public class MenuPanel extends JPanel {
         settingsBtnColor = new Color(220,220,220);
         exitBtnColor = new Color(255,204,203);
         setLayout(null);
-        setPreferredSize(new Dimension(740,565));
         settingsBtn = new JButton("Settings");
         playBtn = new JButton("Play");
         exitBtn = new JButton("Exit");
@@ -31,9 +30,9 @@ public class MenuPanel extends JPanel {
         settingsBtn.setBackground(settingsBtnColor);
         playBtn.setBackground(playBtnColor);
         exitBtn.setBackground(exitBtnColor);
-        settingsBtn.setFont(new Font("Arial", Font.BOLD, 22));
-        playBtn.setFont(new Font("Arial", Font.BOLD, 22));
-        exitBtn.setFont(new Font("Arial", Font.BOLD, 22));
+        settingsBtn.setFont(new Font("Torus", Font.BOLD, 22));
+        playBtn.setFont(new Font("Torus", Font.BOLD, 22));
+        exitBtn.setFont(new Font("Torus", Font.BOLD, 22));
         add(settingsBtn);
         add(playBtn);
         add(exitBtn);
@@ -54,13 +53,13 @@ public class MenuPanel extends JPanel {
         g2.fillRect(0,0,getWidth(),getHeight());
         g2.setColor(Color.BLACK);
         g2.setStroke(new BasicStroke(3));
-        g2.drawRect(18, 85, 680, 450);
+        g2.drawRect(18, 85, getWidth(), getHeight());
         
     }
     private void drawMenuFrame(Graphics2D g2){
         g2.setColor(Color.BLACK);
         g2.setStroke(new BasicStroke(3));
-        g2.drawRect(270, 155, 375, 305);
+        g2.drawLine(280, 155, 645, 155);
         g2.drawLine(270, 260, 645, 260);
         g2.drawLine(270, 380, 645, 380);
     }
