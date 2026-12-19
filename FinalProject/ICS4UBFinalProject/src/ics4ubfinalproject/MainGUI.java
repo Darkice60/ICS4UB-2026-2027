@@ -17,6 +17,13 @@ public class MainGUI extends javax.swing.JFrame {
      */
     public MainGUI() {
         initComponents();
+        setTitle("¡nso");
+        MenuPanel menuPanel = new MenuPanel();
+        setContentPane(menuPanel);
+        pack();
+        setLocationRelativeTo(null);
+        setResizable(false);
+        setVisible(true);
     }
 
     /**
