@@ -8,7 +8,7 @@ import java.awt.*;
 import javax.swing.*;
 
 public class MenuPanel extends JPanel {
-
+    private MainGUI mainGUI;
     private javax.swing.JButton settingsBtn;
     private javax.swing.JButton playBtn;
     private javax.swing.JButton exitBtn;
@@ -20,7 +20,8 @@ public class MenuPanel extends JPanel {
     private int width;
     private int height;
 
-    public MenuPanel() {
+    public MenuPanel(MainGUI mainGUI) {
+        this.mainGUI = mainGUI;
         backgroundColor = new Color(248, 248, 235);
         logoColor = new Color(211,211,211);
         playBtnColor = new Color(144, 238, 144);
@@ -40,7 +41,8 @@ public class MenuPanel extends JPanel {
         add(playBtn);
         add(exitBtn);
         //Add action listeners here
-
+        playBtn.addActionListener(e -> mainGUI.showLevelSelect());
+        exitBtn.addActionListener(e -> System.exit(0));
     }
 
     @Override
@@ -102,10 +104,11 @@ public class MenuPanel extends JPanel {
     }
 
     private void drawTitle(Graphics2D g2) {
+        int fontSize = (int)(height * 0.12);
+        g2.setColor(Color.BLACK);
+        g2.setFont(new Font("Torus", Font.BOLD, fontSize));
         int titleX = (int)(width * 0.17);
         int titleY = (int)(height * 0.53);
-        g2.setColor(Color.BLACK);
-        g2.setFont(new Font("Torus", Font.BOLD, 128));
         g2.drawString("¡nso", titleX, titleY);
 
     }

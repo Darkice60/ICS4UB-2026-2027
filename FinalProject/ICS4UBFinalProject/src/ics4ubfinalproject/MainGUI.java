@@ -16,17 +16,21 @@ public class MainGUI extends javax.swing.JFrame {
      * Creates new form MainGUI
      */
     public MainGUI() {
+        setUndecorated(true);
         initComponents();
         setTitle("¡nso");
-        MenuPanel menuPanel = new MenuPanel();
+        MenuPanel menuPanel = new MenuPanel(this);
         setContentPane(menuPanel);
         setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
         setLocationRelativeTo(null);
-        pack();
-        setResizable(false);
-        setVisible(true);
+        
     }
-
+    public void showLevelSelect(){
+        LevelSelectPanel levelSelectPanel = new LevelSelectPanel();
+        setContentPane(levelSelectPanel);
+        revalidate();
+        repaint();
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
