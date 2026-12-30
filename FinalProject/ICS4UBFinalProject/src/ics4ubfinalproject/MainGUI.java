@@ -26,11 +26,17 @@ public class MainGUI extends javax.swing.JFrame {
         
     }
     public void showLevelSelect(){
-        LevelSelectPanel levelSelectPanel = new LevelSelectPanel();
+        LevelSelectPanel levelSelectPanel = new LevelSelectPanel(this);
         setContentPane(levelSelectPanel);
         revalidate();
         repaint();
     }
+    public void showMainMenu() {
+    MenuPanel menuPanel = new MenuPanel(this);
+    setContentPane(menuPanel);
+    revalidate();
+    repaint();
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
